@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Briefing — Social Media | CAST Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bordo:      #7B0D29;
+      --bordo-lt:   #9E1035;
+      --neon:       #AADD00;
+      --neon-dim:   #8BB800;
+      --rosa:       #F4A7B5;
+      --white:      #FFFFFF;
+      --gray-900:   #111214;
+      --gray-800:   #1C1E22;
+      --gray-700:   #2A2D33;
+      --gray-600:   #3E4249;
+      --gray-400:   #8A9099;
+      --gray-200:   #D4D7DC;
+      --gray-100:   #F0F1F3;
+      --text:       #1C1E22;
+      --text-soft:  #5A6070;
+      --border-line:#C8CDD6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--gray-100);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR STRIP ── */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 6px;
+      background: linear-gradient(180deg, var(--bordo) 0%, var(--bordo-lt) 40%, var(--neon) 100%);
+      flex-shrink: 0;
+    }
+
+    /* ── MAIN ── */
+    .main {
+      flex: 1;
+      padding: 56px 0 80px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      max-width: 700px;
+      margin: 0 auto 48px;
+      padding: 0 32px;
+      border-bottom: 1px solid var(--border-line);
+      padding-bottom: 40px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .brand-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--bordo);
+    }
+    .brand-dot.neon { background: var(--neon); }
+    .brand-dot.rosa { background: var(--rosa); }
+    .brand-name {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    h1 span { color: var(--bordo); }
+    .subtitle {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-soft);
+      line-height: 1.7;
+      max-width: 480px;
+    }
+
+    /* ── PROGRESS ── */
+    .progress-wrap {
+      max-width: 700px;
+      margin: 0 auto 36px;
+      padding: 0 32px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+    #pct { color: var(--bordo); }
+    .progress-track {
+      height: 3px;
+      background: var(--gray-200);
+      border-radius: 99px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--bordo), var(--neon-dim));
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    /* ── FORM WRAP ── */
+    .form-wrap {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      background: var(--white);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-line);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 28px;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .section-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--white);
+      background: var(--bordo);
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.2px;
+    }
+    .section-tag {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      background: var(--gray-100);
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+    .section-body {
+      padding: 28px 28px 32px;
+    }
+
+    /* ── FIELDS ── */
+    .field {
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .field:last-child { margin-bottom: 0; }
+
+    label.field-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+    label.field-label span.req { color: var(--bordo); margin-left: 2px; }
+    .hint {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0;
+      text-transform: none;
+      font-weight: 400;
+      color: var(--gray-400);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    /* UNDERLINE INPUT */
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--border-line);
+      border-radius: 0;
+      padding: 8px 0 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    input::placeholder, textarea::placeholder {
+      color: var(--gray-200);
+      font-weight: 300;
+    }
+    input:focus, textarea:focus {
+      border-bottom-color: var(--bordo);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+      line-height: 1.65;
+    }
+
+    /* UNDERLINE ACTIVE LINE ANIMATION */
+    .underline-wrap {
+      position: relative;
+    }
+    .underline-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0%; height: 2px;
+      background: var(--bordo);
+      transition: width 0.25s ease;
+    }
+    .underline-wrap:focus-within::after { width: 100%; }
+
+    /* TWO COL */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 36px;
+    }
+    @media(max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* DIVIDER */
+    .field-divider {
+      height: 1px;
+      background: var(--gray-100);
+      margin: 4px 0 28px;
+    }
+
+    /* CHOICE PILLS */
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .choice-group label {
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      border: 1.5px solid var(--border-line);
+      border-radius: 6px;
+      padding: 8px 14px;
+      background: var(--white);
+      transition: all 0.18s;
+      margin-bottom: 0;
+    }
+    .choice-group input[type="radio"],
+    .choice-group input[type="checkbox"] {
+      width: 13px; height: 13px;
+      accent-color: var(--bordo);
+      flex-shrink: 0;
+    }
+    .choice-group label:has(input:checked) {
+      border-color: var(--bordo);
+      background: #F9EEF1;
+      color: var(--bordo);
+      font-weight: 600;
+    }
+
+    /* ── SUBMIT ── */
+    .submit-section {
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border-line);
+      padding: 32px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .submit-info p {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .submit-info span {
+      font-size: 12px;
+      color: var(--text-soft);
+      font-weight: 400;
+    }
+    button[type="submit"] {
+      background: var(--bordo);
+      border: none;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    button[type="submit"]:hover {
+      background: var(--bordo-lt);
+      transform: translateY(-1px);
+    }
+
+    /* ── ACCENT CHIP ── */
+    .neon-chip {
+      display: inline-block;
+      background: var(--neon);
+      color: var(--gray-900);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+  <div class="sidebar"></div>
+
+  <div class="main">
+    <header>
+      <div class="brand-row">
+        <div class="brand-dot"></div>
+        <div class="brand-dot neon"></div>
+        <div class="brand-dot rosa"></div>
+        <span class="brand-name">CAST Co. · Soluções Digitais</span>
+      </div>
+      <h1>Briefing<br><span>Social Media</span></h1>
+      <p class="subtitle">Preencha com atenção — cada detalhe nos ajuda a criar uma presença digital estratégica e autêntica para o seu negócio.</p>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span>Progresso</span>
+        <span id="pct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
+    </div>
+
+    <div class="form-wrap">
+      <form action="https://formspree.io/f/mykvozjq" method="POST" id="briefingForm">
+        <input type="hidden" name="servico" value="Social Media — CAST Co.">
+
+        <!-- 1 -->
+        <div class="section">
+          <div class="section-head">
+            <div class="section-num">1</div>
+            <span class="section-title">Identificação</span>
+            <span class="section-tag">Obrigatório</span>
+          </div>
+          <div class="section-body">
+            <div class="two-col">
+              <div class="field">
+                <label class="field-label">Nome completo <span class="req">*</span></label>
+                <div class="underline-wrap">
+                  <input type="text" name="nome" placeholder="Seu nome completo" required>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label">WhatsApp <span class="req">*</span></label>
+                <div class="underline-wrap">
+                  <input type="tel" name="whatsapp" placeholder="(00) 00000-0000" required>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">E-mail <span class="req">*</span></label>
+              <div class="underline-wrap">
+                <input type="email" name="email" placeholder="seu@email.com" required>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label class="field-label">Nome do negócio / marca <span class="req">*</span></label>
+                <div class="underline-wrap">
+                  <input type="text" name="nome_negocio" placeholder="Ex: Studio Fit da Ana" required>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label">Nicho / área de atuação <span class="req">*</span></label>
+                <div class="underline-wrap">
+                  <input type="text" name="nicho" placeholder="Ex: Personal trainer, Coach..." required>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="section">
+          <div class="section-head">
+            <div class="section-num">2</div>
+            <span class="section-title">Presença Atual nas Redes</span>
+            <span class="section-tag">Obrigatório</span>
+          </div>
+          <div class="section-body">
+            <div class="field">
+              <label class="field-label">Quais redes sociais você já usa? <span class="req">*</span>
+                <span class="hint">Pode marcar mais de uma.</span>
+              </label>
+              <div class="choice-group">
+                <label><input type="checkbox" name="redes[]" value="Instagram"> Instagram</label>
+                <label><input type="checkbox" name="redes[]" value="TikTok"> TikTok</label>
+                <label><input type="checkbox" name="redes[]" value="Facebook"> Facebook</label>
+                <label><input type="checkbox" name="redes[]" value="YouTube"> YouTube</label>
+                <label><input type="checkbox" name="redes[]" value="LinkedIn"> LinkedIn</label>
+                <label><input type="checkbox" name="redes[]" value="Pinterest"> Pinterest</label>
+                <label><input type="checkbox" name="redes[]" value="Nenhuma ainda"> Nenhuma ainda</label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Links dos seus perfis atuais
+                <span class="hint">Cole os @ ou URLs de cada rede.</span>
+              </label>
+              <div class="underline-wrap">
+                <textarea name="links_perfis" placeholder="Instagram: @seuperfil&#10;TikTok: @seuperfil&#10;..."></textarea>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Frequência de postagem atual <span class="req">*</span></label>
+              <div class="choice-group">
+                <label><input type="radio" name="frequencia_atual" value="Não posto" required> Não posto</label>
+                <label><input type="radio" name="frequencia_atual" value="Raramente"> Raramente</label>
+                <label><input type="radio" name="frequencia_atual" value="1-2x por semana"> 1–2x por semana</label>
+                <label><input type="radio" name="frequencia_atual" value="3-5x por semana"> 3–5x por semana</label>
+                <label><input type="radio" name="frequencia_atual" value="Todos os dias"> Todos os dias</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="section">
+          <div class="section-head">
+            <div class="section-num">3</div>
+            <span class="section-title">Objetivos e Estratégia</span>
+            <span class="section-tag">Obrigatório</span>
+          </div>
+          <div class="section-body">
+            <div class="field">
+              <label class="field-label">Principal objetivo nas redes sociais <span class="req">*</span></label>
+              <div class="choice-group">
+                <label><input type="radio" name="objetivo_sm" value="Aumentar seguidores" required> Aumentar seguidores</label>
+                <label><input type="radio" name="objetivo_sm" value="Gerar vendas diretas"> Gerar vendas diretas</label>
+                <label><input type="radio" name="objetivo_sm" value="Construir autoridade"> Construir autoridade</label>
+                <label><input type="radio" name="objetivo_sm" value="Engajar a comunidade"> Engajar a comunidade</label>
+                <label><input type="radio" name="objetivo_sm" value="Atrair leads"> Atrair leads</label>
+                <label><input type="radio" name="objetivo_sm" value="Outro"> Outro</label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Redes prioritárias para trabalharmos <span class="req">*</span>
+                <span class="hint">Em quais redes quer focar? Pode marcar mais de uma.</span>
+              </label>
+              <div class="choice-group">
+                <label><input type="checkbox" name="redes_foco[]" value="Instagram"> Instagram</label>
+                <label><input type="checkbox" name="redes_foco[]" value="TikTok"> TikTok</label>
+                <label><input type="checkbox" name="redes_foco[]" value="Facebook"> Facebook</label>
+                <label><input type="checkbox" name="redes_foco[]" value="YouTube"> YouTube</label>
+                <label><input type="checkbox" name="redes_foco[]" value="LinkedIn"> LinkedIn</label>
+                <label><input type="checkbox" name="redes_foco[]" value="Pinterest"> Pinterest</label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Frequência desejada de postagem <span class="req">*</span></label>
+              <div class="choice-group">
+                <label><input type="radio" name="frequencia_desejada" value="3x por semana" required> 3x por semana</label>
+                <label><input type="radio" name="frequencia_desejada" value="5x por semana"> 5x por semana</label>
+                <label><input type="radio" name="frequencia_desejada" value="Todos os dias"> Todos os dias</label>
+                <label><input type="radio" name="frequencia_desejada" value="A combinar"> A combinar</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="section">
+          <div class="section-head">
+            <div class="section-num">4</div>
+            <span class="section-title">Público-alvo</span>
+          </div>
+          <div class="section-body">
+            <div class="field">
+              <label class="field-label">Quem é seu cliente ideal? <span class="req">*</span>
+                <span class="hint">Gênero, faixa etária, situação de vida, dores e desejos.</span>
+              </label>
+              <div class="underline-wrap">
+                <textarea name="publico_alvo" placeholder="Ex: Mulheres de 28–45 anos, que trabalham fora, têm filhos e querem emagrecer mas não têm tempo." required></textarea>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Maior dor ou problema que você resolve</label>
+              <div class="underline-wrap">
+                <textarea name="dor_cliente" placeholder="Ex: Começam dietas mas desistem por falta de acompanhamento e praticidade."></textarea>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Concorrentes ou referências de perfis que admira
+                <span class="hint">Links de perfis cujo conteúdo ou estilo você gosta.</span>
+              </label>
+              <div class="underline-wrap">
+                <textarea name="referencias_perfis" placeholder="Ex: @conta1, @conta2 — gosto do tom descontraído e dos Reels educativos..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="section">
+          <div class="section-head">
+            <div class="section-num">5</div>
+            <span class="section-title">Tom de Voz e Conteúdo</span>
+          </div>
+          <div class="section-body">
+            <div class="field">
+              <label class="field-label">Tom de comunicação da marca <span class="req">*</span>
+                <span class="hint">Pode marcar mais de um.</span>
+              </label>
+              <div class="choice-group">
+                <label><input type="checkbox" name="tom[]" value="Profissional e sério"> Profissional e sério</label>
+                <label><input type="checkbox" name="tom[]" value="Descontraído e próximo"> Descontraído e próximo</label>
+                <label><input type="checkbox" name="tom[]" value="Inspirador e motivacional"> Inspirador e motivacional</label>
+                <label><input type="checkbox" name="tom[]" value="Educativo e informativo"> Educativo e informativo</label>
+                <label><input type="checkbox" name="tom[]" value="Divertido e bem-humorado"> Divertido e bem-humorado</label>
+                <label><input type="checkbox" name="tom[]" value="Premium e sofisticado"> Premium e sofisticado</label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Tipos de conteúdo que deseja publicar
+                <span class="hint">Pode marcar mais de um.</span>
+              </label>
+              <div class="choice-group">
+                <label><input type="checkbox" name="tipos_conteudo[]" value="Reels / vídeos curtos"> Reels / vídeos curtos</label>
+                <label><input type="checkbox" name="tipos_conteudo[]" value="Carrosséis educativos"> Carrosséis educativos</label>
+                <label><input type="checkbox" name="tipos_conteudo[]" value="Posts de bastidores"> Posts de bastidores</label>
+                <label><input type="checkbox" name="tipos_conteudo[]" value="Depoimentos de clientes"> Depoimentos de clientes</label>
+                <label><input type="checkbox" name="tipos_conteudo[]" value="Promoções e ofertas"> Promoções e ofertas</label>
+                <label><input type="checkbox" name="tipos_conteudo[]" value="Dicas e tutoriais"> Dicas e tutoriais</label>
+                <label><input type="checkbox" name="tipos_conteudo[]" value="Conteúdo pessoal / lifestyle"> Conteúdo pessoal / lifestyle</label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Assuntos que NÃO quer abordar
+                <span class="hint">Temas, polêmicas ou estilos que não combinam com a marca.</span>
+              </label>
+              <div class="underline-wrap">
+                <textarea name="nao_abordar" placeholder="Ex: Não quero falar de política. Prefiro não mostrar bastidores. Evitar humor..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="section">
+          <div class="section-head">
+            <div class="section-num">6</div>
+            <span class="section-title">Identidade Visual</span>
+          </div>
+          <div class="section-body">
+            <div class="field">
+              <label class="field-label">Você tem logo? <span class="req">*</span></label>
+              <div class="choice-group">
+                <label><input type="radio" name="tem_logo" value="Sim, vou enviar" required> Sim, vou enviar</label>
+                <label><input type="radio" name="tem_logo" value="Não tenho"> Não tenho</label>
+                <label><input type="radio" name="tem_logo" value="Tenho, pode adaptar"> Tenho, pode adaptar</label>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label class="field-label">Cores da sua marca
+                  <span class="hint">Codes hex ou descrição. Ex: Bordô, verde neon, rosa bebê.</span>
+                </label>
+                <div class="underline-wrap">
+                  <input type="text" name="cores" placeholder="Ex: Bordô, verde amarelo neon, branco, rosa bebê">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label">Fontes que usa (se souber)</label>
+                <div class="underline-wrap">
+                  <input type="text" name="fontes" placeholder="Ex: Montserrat, Playfair Display...">
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Estilo visual desejado <span class="req">*</span>
+                <span class="hint">Pode marcar mais de um.</span>
+              </label>
+              <div class="choice-group">
+                <label><input type="checkbox" name="estilo[]" value="Elegante e sofisticado"> Elegante e sofisticado</label>
+                <label><input type="checkbox" name="estilo[]" value="Moderno e minimalista"> Moderno e minimalista</label>
+                <label><input type="checkbox" name="estilo[]" value="Vibrante e colorido"> Vibrante e colorido</label>
+                <label><input type="checkbox" name="estilo[]" value="Dark / premium"> Dark / premium</label>
+                <label><input type="checkbox" name="estilo[]" value="Clean e profissional"> Clean e profissional</label>
+                <label><input type="checkbox" name="estilo[]" value="Divertido e descontraído"> Divertido e descontraído</label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Referências visuais de perfis
+                <span class="hint">Links de contas cujo grid, cores ou estilo de posts você gosta.</span>
+              </label>
+              <div class="underline-wrap">
+                <textarea name="referencias_visuais" placeholder="Cole links ou @ de perfis que te inspiram..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="section">
+          <div class="section-head">
+            <div class="section-num">7</div>
+            <span class="section-title">Materiais e Produção</span>
+          </div>
+          <div class="section-body">
+            <div class="field">
+              <label class="field-label">Você tem fotos / vídeos para usar? <span class="req">*</span></label>
+              <div class="choice-group">
+                <label><input type="radio" name="tem_midia" value="Sim, profissionais" required> Sim, profissionais</label>
+                <label><input type="radio" name="tem_midia" value="Sim, mas informais"> Sim, mas informais</label>
+                <label><input type="radio" name="tem_midia" value="Não tenho"> Não tenho</label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Quem irá produzir o conteúdo (fotos/vídeos)? <span class="req">*</span></label>
+              <div class="choice-group">
+                <label><input type="radio" name="producao_conteudo" value="Eu mesmo(a)" required> Eu mesmo(a)</label>
+                <label><input type="radio" name="producao_conteudo" value="Contratarei fotógrafo"> Contratarei fotógrafo</label>
+                <label><input type="radio" name="producao_conteudo" value="Quero que a CAST indique"> Quero que a CAST indique</label>
+                <label><input type="radio" name="producao_conteudo" value="Usarei banco de imagens"> Usarei banco de imagens</label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Como vai enviar os arquivos? <span class="req">*</span></label>
+              <div class="choice-group">
+                <label><input type="radio" name="envio_arquivos" value="Google Drive" required> Google Drive</label>
+                <label><input type="radio" name="envio_arquivos" value="WeTransfer"> WeTransfer</label>
+                <label><input type="radio" name="envio_arquivos" value="WhatsApp"> WhatsApp</label>
+                <label><input type="radio" name="envio_arquivos" value="E-mail"> E-mail</label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Link da pasta com os arquivos
+                <span class="hint">Se já tiver separado, cole aqui.</span>
+              </label>
+              <div class="underline-wrap">
+                <input type="url" name="link_arquivos" placeholder="https://drive.google.com/...">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="section">
+          <div class="section-head">
+            <div class="section-num">8</div>
+            <span class="section-title">Dados Técnicos e Acesso</span>
+            <span class="section-tag">Obrigatório</span>
+          </div>
+          <div class="section-body">
+            <div class="two-col">
+              <div class="field">
+                <label class="field-label">Instagram principal <span class="req">*</span></label>
+                <div class="underline-wrap">
+                  <input type="text" name="instagram" placeholder="@seuperfil" required>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label">TikTok (se tiver)</label>
+                <div class="underline-wrap">
+                  <input type="text" name="tiktok" placeholder="@seuperfil">
+                </div>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label class="field-label">Facebook / Página (se tiver)</label>
+                <div class="underline-wrap">
+                  <input type="text" name="facebook" placeholder="Nome da página ou link">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label">LinkedIn (se tiver)</label>
+                <div class="underline-wrap">
+                  <input type="url" name="linkedin" placeholder="https://linkedin.com/in/...">
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Você dará acesso à conta para agendamento? <span class="req">*</span></label>
+              <div class="choice-group">
+                <label><input type="radio" name="acesso_conta" value="Sim, compartilharei login" required> Sim, compartilharei login</label>
+                <label><input type="radio" name="acesso_conta" value="Via Meta Business Suite"> Via Meta Business Suite</label>
+                <label><input type="radio" name="acesso_conta" value="Prefiro aprovar e postar eu mesmo"> Prefiro aprovar e postar eu mesmo</label>
+                <label><input type="radio" name="acesso_conta" value="A combinar"> A combinar</label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Outros links relevantes</label>
+              <div class="underline-wrap">
+                <input type="text" name="outros_links" placeholder="Site, Linktree, YouTube, WhatsApp Business...">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="section">
+          <div class="section-head">
+            <div class="section-num">9</div>
+            <span class="section-title">Observações Finais</span>
+          </div>
+          <div class="section-body">
+            <div class="field">
+              <label class="field-label">Pedidos especiais ou o que não quer nas redes</label>
+              <div class="underline-wrap">
+                <textarea name="observacoes" placeholder="Ex: Não quero posts muito formais. Gostaria de foco em Reels. Prefiro legendas curtas..."></textarea>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">Como conheceu a CAST Co.?</label>
+              <div class="choice-group">
+                <label><input type="radio" name="origem" value="Instagram"> Instagram</label>
+                <label><input type="radio" name="origem" value="Indicação"> Indicação</label>
+                <label><input type="radio" name="origem" value="Google"> Google</label>
+                <label><input type="radio" name="origem" value="TikTok"> TikTok</label>
+                <label><input type="radio" name="origem" value="Outro"> Outro</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBMIT -->
+        <div class="submit-section">
+          <div class="submit-info">
+            <p>Tudo preenchido? <span class="neon-chip">Enviar</span></p>
+            <span>Retorno em até 24h úteis após o envio.</span>
+          </div>
+          <button type="submit">Enviar Briefing →</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('briefingForm');
+  const bar  = document.getElementById('bar');
+  const pct  = document.getElementById('pct');
+
+  function updateProgress() {
+    const radioGroups = new Set([...form.querySelectorAll('[required][type="radio"]')].map(r => r.name));
+    const textFields  = [...form.querySelectorAll('[required]:not([type="radio"])')];
+    const total       = textFields.length + radioGroups.size;
+    const filledText  = textFields.filter(el => el.value.trim() !== '').length;
+    let filledRadios  = 0;
+    radioGroups.forEach(name => {
+      if (form.querySelector(`[name="${name}"]:checked`)) filledRadios++;
+    });
+    const p = Math.round(((filledText + filledRadios) / total) * 100);
+    bar.style.width = p + '%';
+    pct.textContent  = p + '%';
+  }
+
+  form.addEventListener('input', updateProgress);
+  form.addEventListener('change', updateProgress);
+
+  form.addEventListener('submit', () => {
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+  });
+</script>
+</body>
+</html>
